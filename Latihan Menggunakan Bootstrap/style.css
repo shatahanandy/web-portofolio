@@ -1,0 +1,334 @@
+/* ============================
+   GLOBAL STYLE
+============================ */
+body {
+    font-family: "Urbanist", sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    font-weight: 400;
+}
+
+h1, h2, h3, .heading {
+    font-family: "Urbanist", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px; 
+}
+
+p, li {
+    font-weight: 400;
+}
+
+section {
+    padding-top: 80px;
+}
+
+/* ============================
+   NAVBAR
+============================ */
+.navbar-brand {
+    padding-left: 20px;
+}
+
+
+.navbar-custom {
+    transition: 0.3s;
+    padding: 18px 0;
+    background: transparent !important;
+}
+
+.navbar-scrolled {
+    background: rgba(0,0,0,0.85) !important;
+    padding: 10px 0;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: #fff !important;
+    font-weight: 500;
+    margin: 0 8px;
+}
+
+.navbar-dark .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ============================
+   HERO SECTION
+============================ */
+#hero {
+    height: 100vh;
+    background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+.hero-content {
+    position: relative;
+    text-align: center;
+    color: white;
+    max-width: 700px;
+    padding: 0 20px;
+    z-index: 2;
+}
+
+/* ============================
+   HIGHLIGHTS (POLAROID)
+============================ */
+.gallery-section {
+    padding: 70px 0;
+}
+
+.col-5-custom {
+    width: 20%;
+    padding: 10px;
+}
+
+.polaroid {
+    padding: 10px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    transform: rotate(-2deg);
+    transition: 0.3s;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.polaroid-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.caption {
+    margin-top: 10px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ============================
+   FILTER BUTTONS
+============================ */
+.filter-buttons {
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    margin: 0 8px;
+    border: none;
+    background: #ddd;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: #343a40;
+    color: white;
+}
+
+/* ============================
+   MASONRY GALLERY
+============================ */
+.masonry-grid {
+    column-count: 3;
+    column-gap: 15px;
+}
+
+.masonry-grid img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.masonry-grid img:hover {
+    transform: scale(1.03);
+}
+
+/* ============================
+   LIGHTBOX
+============================ */
+#lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#lightbox img {
+    width: 70%;
+    max-height: 90%;
+    border-radius: 12px;
+}
+
+/* ============================
+   ABOUT — VIDEO BACKGROUND
+============================ */
+#about {
+    position: relative;
+    height: 100vh;            /* FULL LAYAR */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;               /* Hapus padding biar full */
+    overflow: hidden;
+    color: white;
+}
+
+.about-video-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.about-video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;        /* Biar video cover fullscreen */
+}
+
+
+.about-content {
+    position: relative;
+    z-index: 5;
+}
+
+/* ============================
+   ABOUT — FLIP CARD
+============================ */
+.flip-card {
+    width: 300px;
+    height: 400px;
+    perspective: 1000px;
+    margin: auto;
+    transition: 0.3s;
+}
+
+.flip-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+
+/* ============================
+   CAROUSEL POSITION CARD
+============================ */
+.center-card {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.left-card,
+.right-card {
+    position: absolute;
+    top: 50%;
+    transform: scale(0.75) translateY(-50%);
+    opacity: 0.6;
+}
+
+.left-card {
+    left: -220px;
+}
+
+.right-card {
+    right: -220px;
+}
+
+/* ============================
+   CONTACT FORM
+============================ */
+.contact-box {
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+}
+
+/* ============================
+   FOOTER
+============================ */
+footer {
+    margin-top: 40px;
+}
+
+/* ============================
+   RESPONSIVE
+============================ */
+@media (max-width: 992px) {
+    .col-5-custom {
+        width: 33.3%;
+    }
+    .left-card, .right-card {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+    .col-5-custom {
+        width: 50%;
+    }
+}
+
+@media (max-width: 576px) {
+    .masonry-grid {
+        column-count: 1;
+    }
+    .col-5-custom {
+        width: 100%;
+    }
+    #hero h1 {
+        font-size: 28px;
+    }
+}
