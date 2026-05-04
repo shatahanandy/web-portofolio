@@ -1,0 +1,383 @@
+/* =========================
+   GLOBAL (BERLAKU UNTUK SEMUA)
+========================= */
+
+/* Smooth scroll (backup kalau JS gagal) */
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+/* Navbar default (awal halaman) */
+.navbar-custom {
+    background: rgba(0,0,0,0.2); /* transparan */
+    backdrop-filter: blur(6px); /* efek blur */
+    transition: 0.4s; /* animasi halus */
+}
+
+/* Navbar saat di-scroll */
+.navbar-scrolled {
+    background: rgba(0,0,0,0.85) !important; /* jadi gelap */
+    backdrop-filter: blur(10px);
+}
+
+/* Menu aktif (akan dipakai JS) */
+.nav-link.active {
+    color: #ffd369 !important; /* warna kuning */
+    font-weight: bold;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+#hero {
+    height: 100vh; /* full layar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background slider (gambar otomatis ganti) */
+#hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-position: center;
+
+    /* gambar awal */
+    background-image: url('https://wallpaperaccess.com/full/21964.jpg');
+
+    /* animasi pergantian */
+    animation: heroSlider 18s infinite ease-in-out;
+
+    z-index: -1;
+}
+
+/* Overlay gelap biar teks jelas */
+#hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+}
+
+/* Konten hero di atas */
+.hero-content {
+    z-index: 2;
+}
+
+/* Animasi background */
+@keyframes heroSlider {
+    0% {
+        background-image: url('https://wallpaperaccess.com/full/21964.jpg');
+    }
+    33% {
+        background-image: url('https://gomandalika.com/wp-content/uploads/2023/02/78-scaled.jpg');
+    }
+    66% {
+        background-image: url('https://www.siladen.com/wp-content/uploads/2024/05/Siladen_Snorkeling_20190827-DSC_7680-scaled.jpg');
+    }
+    100% {
+        background-image: url('https://wallpaperaccess.com/full/21964.jpg');
+    }
+}
+
+/* =========================
+   HIGHLIGHT (POLAROID)
+========================= */
+
+.polaroid {
+    background: #fff;
+    padding: 12px;
+    border-radius: 6px;
+
+    /* bayangan */
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+
+    /* animasi hover */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek hover */
+.polaroid:hover {
+    transform: rotate(-2deg) scale(1.05); /* miring + zoom */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Gambar di dalam polaroid */
+.polaroid-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Teks caption */
+.caption {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #444;
+}
+
+/* Grid 5 kolom */
+.col-5-custom {
+    width: 20%;
+    padding: 15px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .col-5-custom {
+        width: 50%;
+    }
+}
+
+/* HP */
+@media (max-width: 576px) {
+    .col-5-custom {
+        width: 100%;
+    }
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery-section {
+    padding: 90px 0;
+}
+
+.gallery-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* Tombol filter */
+.filter-btn {
+    padding: 8px 18px;
+    border: none;
+    background: #e0e0e0;
+    margin: 5px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Tombol aktif (SUDAH DIPERBAIKI - tidak conflict) */
+.filter-btn.active {
+    background: #007bff;
+    color: white;
+}
+
+/* =========================
+   MASONRY GRID
+========================= */
+
+.masonry-grid {
+    column-count: 3; /* 3 kolom */
+    column-gap: 15px;
+}
+
+/* Item gambar */
+.masonry-item {
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 12px;
+
+    display: block;
+    cursor: pointer;
+
+    /* animasi */
+    transition: transform 0.3s, box-shadow 0.3s, opacity 0.4s;
+
+    break-inside: avoid; /* biar tidak pecah */
+}
+
+/* Hover zoom */
+.masonry-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 576px) {
+    .masonry-grid {
+        column-count: 1;
+    }
+}
+
+/* =========================
+   LIGHTBOX
+========================= */
+
+#lightbox {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0,0,0,0.85);
+
+    display: none; /* awalnya tersembunyi */
+
+    justify-content: center;
+    align-items: center;
+}
+
+/* Gambar di lightbox */
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+}
+
+/* =========================
+      Upload Section 
+========================= */
+
+.upload-box {
+    max-width: 400px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* Preview Image */
+#previewContainer img {
+    width: 150px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 10px;
+}
+
+/* =========================
+   ABOUT 
+========================= */
+
+#about {
+    background: white;
+}
+
+/* Chart styling */
+#myChart {
+    max-width: 100%;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   FLIP CARD
+========================= */
+
+.flip-card {
+    width: 300px;
+    height: 400px;
+    perspective: 1000px; /* efek 3D */
+}
+
+/* bagian dalam */
+.flip-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+}
+
+/* Hover → dibalik */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* depan & belakang */
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    backface-visibility: hidden; /* sembunyikan sisi belakang */
+
+    border-radius: 15px;
+    padding: 20px;
+
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+}
+
+/* sisi belakang */
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+
+/* =========================
+   CAROUSEL CUSTOM
+========================= */
+
+/* Tengah */
+.center-card {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Kiri & kanan */
+.left-card,
+.right-card {
+    position: absolute;
+    top: 50%;
+    transform: scale(0.75) translateY(-50%);
+    opacity: 0.6;
+}
+
+/* posisi */
+.left-card {
+    left: -220px;
+}
+
+.right-card {
+    right: -220px;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-box {
+    background: white;
+    padding: 30px;
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   CHART (TAMBAHAN TUGAS)
+========================= */
+
+#myChart {
+    background: rgba(255,255,255,0.9);
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 30px;
+}

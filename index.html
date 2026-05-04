@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RuangPandang – Melihat Sisi Dunia</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="bootstrap-4.6.2-dist/css/bootstrap.min.css">
+
+    <!-- Icon -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-custom">
+    <a class="navbar-brand font-weight-bold" href="#">RuangPandang</a>
+
+    <button class="navbar-toggler" data-toggle="collapse" data-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#highlights">Highlights</a></li>
+            <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+    <div class="hero-content">
+        <h1 class="display-4 font-weight-bold">
+            A Visual Journey Across the Archipelago
+        </h1>
+        <p class="lead mb-4">
+            Mengabadikan alam, budaya, dan momen tak terlupakan dari seluruh Indonesia.
+        </p>
+        <a href="#gallery" class="btn btn-lg btn-light px-4">
+            Lihat Galeri
+        </a>
+    </div>
+</section>
+
+
+<!-- ================= HIGHLIGHTS ================= -->
+<section id="highlights" class="gallery-section bg-light">
+    <div class="container text-center">
+        <h2 class="mb-5 font-weight-bold">Highlight Categories</h2>
+
+        <div class="row justify-content-center">
+
+            <div class="col-5-custom">
+                <div class="polaroid">
+                    <img src="https://4.bp.blogspot.com/-U7oGqCDYYXY/WUEA13jN6tI/AAAAAAAAAb8/EFGuWNP_L8g3iAiCH34WhtbXb60toRZ8ACLcBGAs/s1600/Raja%2BAmpat.png" class="polaroid-img">
+                    <div class="caption">Alam</div>
+                </div>
+            </div>
+
+            <div class="col-5-custom">
+                <div class="polaroid">
+                    <img src="https://s.kaskus.id/images/2018/09/06/10052620_20180906083132.jpg" class="polaroid-img">
+                    <div class="caption">Budaya</div>
+                </div>
+            </div>
+
+            <div class="col-5-custom">
+                <div class="polaroid">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.1DXBDyiZ_CphaWs8qHEEGwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" class="polaroid-img">
+                    <div class="caption">Flora & Fauna</div>
+                </div>
+            </div>
+
+            <div class="col-5-custom">
+                <div class="polaroid">
+                    <img src="https://th.bing.com/th/id/R.e4c3aa4a665c4596c9b2639a9f11c2bf?rik=DnZfGKm9PdDABg&riu=http%3a%2f%2fsunilthakkar.in%2fwp-content%2fuploads%2f2014%2f07%2fIndonesiaPortraits-NoFade-08.jpg&ehk=dQ9z38Q8GFy7%2bzJqwyQIlpfDOweSNtUJ4NogBxAbdcw%3d&risl=&pid=ImgRaw&r=0" class="polaroid-img">
+                    <div class="caption">People</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery" class="gallery-section">
+    <div class="container text-center">
+
+        <h2 class="gallery-title">Gallery</h2>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="alam">Alam</button>
+            <button class="filter-btn" data-filter="culture">Budaya</button>
+            <button class="filter-btn" data-filter="flora">Flora & Fauna</button>
+            <button class="filter-btn" data-filter="people">People</button>
+        </div>
+
+        <div class="masonry-grid">
+
+            <img src="https://blog.tripcetera.com/id/wp-content/uploads/2020/10/Danau-Toba-edited.jpg"
+                 class="masonry-item"
+                 data-category="alam">
+
+            <img src="https://happytowander.com/wp-content/uploads/Kete-Kesu-Toraja-South-Sulawesi-Indonesia-Trip-of-Wonders-Happy-to-Wander-0661.jpg"
+                 class="masonry-item"
+                 data-category="culture">
+
+            <img src="https://ultimagz.com/wp-content/uploads/bunga-edelweiss-Anaphalis-javanica.jpg"
+                 class="masonry-item"
+                 data-category="flora">
+
+            <img src="https://mawatu.co.id/wp-content/uploads/2024/08/Screen-Shot-2024-08-23-at-16.26.02.png"
+                 class="masonry-item"
+                 data-category="flora">
+
+            <img src="https://d3vonci41uckcv.cloudfront.net/old-images/original/560ee47d-0cce-4aa8-8e43-40b656ae9329.Indonesia-westsumatra-nrbukittinggi.jpg"
+                 class="masonry-item"
+                 data-category="people">
+
+        </div>
+    </div>
+</section>
+
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+    <img id="lightbox-img">
+</div>
+
+<!-- ================= UPLOAD FOTO ================= -->
+<section id="upload" class="py-5 bg-light">
+
+    <div class="container text-center">
+
+        <!-- Judul -->
+        <h2 class="font-weight-bold mb-3">
+            Bagikan Sudut Pandangmu
+        </h2>
+
+        <!-- Slogan -->
+        <p class="mb-4 text-muted">
+            Upload fotomu dan jadilah bagian dari galeri RuangPandang
+        </p>
+
+        <!-- Box Upload -->
+        <div class="upload-box mx-auto p-4">
+
+            <!-- Input file -->
+            <input type="file" id="uploadInput" class="form-control mb-3">
+
+            <!-- Tombol -->
+            <button class="btn btn-primary btn-block">
+                Upload Foto
+            </button>
+
+        </div>
+
+        <!-- Preview hasil upload -->
+        <div id="previewContainer" class="row mt-4 justify-content-center">
+            <!-- gambar preview akan muncul di sini -->
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="py-5">
+
+    <div class="container">
+
+        <!-- Judul -->
+        <h2 class="text-center font-weight-bold mb-5">
+            Tentang RuangPandang
+        </h2>
+
+        <!-- ROW -->
+        <div class="row align-items-center">
+
+            <!-- KIRI: DESKRIPSI -->
+            <div class="col-md-6">
+
+                <h4 class="font-weight-bold mb-3">
+                    Apa itu RuangPandang?
+                </h4>
+
+                <p>
+                    RuangPandang adalah platform galeri visual yang menampilkan
+                    keindahan alam, budaya, dan kehidupan masyarakat Indonesia.
+                </p>
+
+                <p>
+                    Website ini bertujuan untuk memberikan pengalaman visual yang
+                    menarik sekaligus memperkenalkan kekayaan Nusantara kepada dunia.
+                </p>
+
+                <p>
+                    Data yang ditampilkan pada grafik menunjukkan distribusi kategori
+                    foto yang tersedia pada galeri website ini.
+                </p>
+
+            </div>
+
+            <!-- KANAN: CHART -->
+            <div class="col-md-6 text-center">
+
+                <canvas id="myChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="py-5 bg-light">
+    <div class="container">
+
+        <h2 class="text-center mb-4">Contact Us</h2>
+
+        <form class="col-md-6 mx-auto">
+            <input type="text" class="form-control mb-3" placeholder="Nama">
+            <input type="email" class="form-control mb-3" placeholder="Email">
+            <textarea class="form-control mb-3" placeholder="Pesan"></textarea>
+            <button class="btn btn-primary btn-block">Kirim</button>
+        </form>
+
+    </div>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-dark text-white text-center py-4">
+    <p>&copy; 2025 RuangPandang</p>
+</footer>
+
+
+<!-- ================= SCRIPT ================= -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
